@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertPropertySchema, properties } from './schema';
+import { insertPropertySchema, properties, documents, insertDocumentSchema } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -59,6 +59,34 @@ export const api = {
       },
     },
   },
+  documents: {
+    list: {
+      method: 'GET' as const,
+      path: '/api/properties/:propertyId/documents' as const,
+      responses: {
+        200: z.array(z.custom<typeof documents.$inferSelect>()),
+        404: errorSchemas.notFound,
+      },
+    },
+    create: {
+      method: 'POST' as const,
+      path: '/api/properties/:propertyId/documents' as const,
+      input: insertDocumentSchema,
+      responses: {
+        201: z.custom<typeof documents.$inferSelect>(),
+        400: errorSchemas.validation,
+        404: errorSchemas.notFound,
+      },
+    },
+    delete: {
+      method: 'DELETE' as const,
+      path: '/api/properties/:propertyId/documents/:docId' as const,
+      responses: {
+        204: z.void(),
+        404: errorSchemas.notFound,
+      },
+    },
+  },
 };
 
 export function buildUrl(path: string, params?: Record<string, string | number>): string {
@@ -75,3 +103,4 @@ export function buildUrl(path: string, params?: Record<string, string | number>)
 
 export type PropertyInput = z.infer<typeof api.properties.create.input>;
 export type PropertyUpdateInput = z.infer<typeof api.properties.update.input>;
+export type DocumentInput = z.infer<typeof api.documents.create.input>;

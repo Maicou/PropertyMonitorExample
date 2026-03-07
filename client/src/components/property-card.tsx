@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { useLocation } from "wouter";
 import type { Property } from "@shared/schema";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +12,7 @@ interface PropertyCardProps {
 }
 
 export function PropertyCard({ property }: PropertyCardProps) {
+  const [, setLocation] = useLocation();
   const deleteMutation = useDeleteProperty();
   const currentYear = new Date().getFullYear();
   
@@ -50,7 +52,11 @@ export function PropertyCard({ property }: PropertyCardProps) {
   }).format(property.purchasePrice);
 
   return (
-    <Card className="group glass-panel border-white/5 bg-card/40 hover:bg-card/60 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)] hover:-translate-y-1 relative overflow-hidden">
+    <Card 
+      className="group glass-panel border-white/5 bg-card/40 hover:bg-card/60 transition-all duration-300 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)] hover:-translate-y-1 relative overflow-hidden cursor-pointer"
+      onClick={() => setLocation(`/properties/${property.id}`)}
+      data-testid={`card-property-${property.id}`}
+    >
       
       {/* Sanierungs-Check Gradient Border Top */}
       <div className={`absolute top-0 left-0 right-0 h-1 ${
