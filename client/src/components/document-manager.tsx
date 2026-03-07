@@ -40,10 +40,10 @@ export function DocumentManager({ propertyId, documents }: DocumentManagerProps)
 
   const getCategoryBadge = (cat?: string) => {
     const mapping: Record<string, { label: string; variant: any }> = {
-      protokoll: { label: 'Protocol', variant: 'default' },
-      rechnung: { label: 'Invoice', variant: 'secondary' },
-      verwaltung: { label: 'Administration', variant: 'outline' },
-      sonstiges: { label: 'Other', variant: 'ghost' },
+      protokoll: { label: 'Protokoll', variant: 'default' },
+      rechnung: { label: 'Rechnung', variant: 'secondary' },
+      verwaltung: { label: 'Verwaltung', variant: 'outline' },
+      sonstiges: { label: 'Sonstiges', variant: 'ghost' },
     };
     const item = mapping[cat || 'sonstiges'];
     return <Badge variant={item.variant}>{item.label}</Badge>;
@@ -60,21 +60,21 @@ export function DocumentManager({ propertyId, documents }: DocumentManagerProps)
       {/* Upload Section */}
       <Card>
         <CardHeader>
-          <CardTitle>Upload Document</CardTitle>
+          <CardTitle>Dokument hochladen</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 gap-4">
             <div>
-              <label className="text-sm text-muted-foreground block mb-2">Category</label>
+              <label className="text-sm text-muted-foreground block mb-2">Kategorie</label>
               <Select value={category} onValueChange={setCategory}>
                 <SelectTrigger data-testid="select-doc-category">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="protokoll">Protocol (WEG, etc.)</SelectItem>
-                  <SelectItem value="rechnung">Invoice</SelectItem>
-                  <SelectItem value="verwaltung">Administration</SelectItem>
-                  <SelectItem value="sonstiges">Other</SelectItem>
+                  <SelectItem value="protokoll">Protokoll (WEG, etc.)</SelectItem>
+                  <SelectItem value="rechnung">Rechnung</SelectItem>
+                  <SelectItem value="verwaltung">Verwaltung</SelectItem>
+                  <SelectItem value="sonstiges">Sonstiges</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -93,7 +93,7 @@ export function DocumentManager({ propertyId, documents }: DocumentManagerProps)
                 data-testid="button-upload"
               >
                 <Upload className="w-4 h-4 mr-2" />
-                {isCreating ? 'Uploading...' : 'Choose File'}
+                {isCreating ? 'Lädt...' : 'Datei wählen'}
               </Button>
             </div>
           </div>
@@ -103,11 +103,11 @@ export function DocumentManager({ propertyId, documents }: DocumentManagerProps)
       {/* Documents List */}
       <Card>
         <CardHeader>
-          <CardTitle>Documents ({documents.length})</CardTitle>
+          <CardTitle>Dokumente ({documents.length})</CardTitle>
         </CardHeader>
         <CardContent>
           {documents.length === 0 ? (
-            <p className="text-muted-foreground text-center py-8">No documents yet</p>
+            <p className="text-muted-foreground text-center py-8">Noch keine Dokumente</p>
           ) : (
             <div className="space-y-2">
               {documents.map((doc) => (

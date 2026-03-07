@@ -37,10 +37,10 @@ export function ComponentEditor({
   };
 
   const getStatusBadge = () => {
-    if (status === 'critical') return <Badge variant="destructive">Critical</Badge>;
-    if (status === 'warning') return <Badge className="bg-yellow-500 text-black">Warning</Badge>;
-    if (status === 'good') return <Badge className="bg-green-500">Good</Badge>;
-    return <Badge variant="secondary">Unknown</Badge>;
+    if (status === 'critical') return <Badge variant="destructive">Kritisch</Badge>;
+    if (status === 'warning') return <Badge className="bg-yellow-500 text-black">Warnung</Badge>;
+    if (status === 'good') return <Badge className="bg-green-500">Gut</Badge>;
+    return <Badge variant="secondary">Unbekannt</Badge>;
   };
 
   const handleSave = () => {
@@ -61,7 +61,7 @@ export function ComponentEditor({
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-muted-foreground">Installation Year</label>
+                <label className="text-sm text-muted-foreground">Installationsjahr</label>
                 <Input
                   type="number"
                   value={localInstallYear}
@@ -70,7 +70,7 @@ export function ComponentEditor({
                 />
               </div>
               <div>
-                <label className="text-sm text-muted-foreground">Next Service Year</label>
+                <label className="text-sm text-muted-foreground">Nächste Wartung (Jahr)</label>
                 <Input
                   type="number"
                   value={localNextServiceYear}
@@ -85,26 +85,26 @@ export function ComponentEditor({
               className="w-full"
               data-testid={`button-save-${label.toLowerCase()}`}
             >
-              {isLoading ? 'Saving...' : 'Save'}
+              {isLoading ? 'Speichert...' : 'Speichern'}
             </Button>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-4 text-sm">
             <div>
-              <p className="text-muted-foreground">Installed</p>
+              <p className="text-muted-foreground">Installiert</p>
               <p className="font-semibold">{installYear || '—'}</p>
             </div>
             <div>
-              <p className="text-muted-foreground">Next Service</p>
+              <p className="text-muted-foreground">Nächste Wartung</p>
               <p className="font-semibold">{nextServiceYear || '—'}</p>
             </div>
             {daysUntilService !== null && (
               <div className="col-span-2">
-                <p className="text-muted-foreground">Time until service</p>
+                <p className="text-muted-foreground">Tage bis Wartung</p>
                 <p className={`font-semibold ${daysUntilService < 0 ? 'text-destructive' : ''}`}>
                   {daysUntilService < 0 
-                    ? `${Math.abs(daysUntilService)} days overdue`
-                    : `${daysUntilService} days`
+                    ? `${Math.abs(daysUntilService)} Tage überfällig`
+                    : `${daysUntilService} Tage`
                   }
                 </p>
               </div>

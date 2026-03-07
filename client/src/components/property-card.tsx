@@ -114,7 +114,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           {check.isGood ? (
             <div className="flex items-center gap-2 text-emerald-400 w-full">
               <Thermometer className="w-4 h-4" />
-              <span className="text-sm font-medium">Technik in gutem Zustand</span>
+              <span className="text-sm font-medium">Komponenten in gutem Zustand</span>
             </div>
           ) : (
             <>
@@ -142,6 +142,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
             }}
             disabled={deleteMutation.isPending}
             className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 h-8 px-2"
+            data-testid={`button-delete-${property.id}`}
           >
             <Trash2 className="w-4 h-4 mr-2" />
             Löschen
