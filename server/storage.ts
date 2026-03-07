@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { properties, type Property, type InsertProperty, type CreatePropertyRequest, type UpdatePropertyRequest } from "@shared/schema";
+import { properties, documents, type Property, type InsertProperty, type CreatePropertyRequest, type UpdatePropertyRequest, type Document, type InsertDocument } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
@@ -8,6 +8,11 @@ export interface IStorage {
   createProperty(property: CreatePropertyRequest): Promise<Property>;
   updateProperty(id: number, updates: UpdatePropertyRequest): Promise<Property>;
   deleteProperty(id: number): Promise<void>;
+  
+  // Documents
+  getDocuments(propertyId: number): Promise<Document[]>;
+  createDocument(document: InsertDocument): Promise<Document>;
+  deleteDocument(docId: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -34,7 +39,21 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteProperty(id: number): Promise<void> {
+    await db.delete(documents).where(eq(documents.propertyId, id));
     await db.delete(properties).where(eq(properties.id, id));
+  }
+
+  async getDocuments(propertyId: number): Promise<Document[]> {
+    return await db.select().from(documents).where(eq(documents.propertyId, propertyId));
+  }
+
+  async createDocument(document: InsertDocument): Promise<Document> {
+    const [newDoc] = await db.insert(documents).values(document).returning();
+    return newDoc;
+  }
+
+  async deleteDocument(docId: number): Promise<void> {
+    await db.delete(documents).where(eq(documents.id, docId));
   }
 }
 
